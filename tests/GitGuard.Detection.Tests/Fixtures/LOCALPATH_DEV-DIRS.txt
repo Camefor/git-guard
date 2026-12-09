@@ -1,4 +1,4 @@
-﻿; GGD/LOCALPATH/DEV-DIRS（Low）：/opt|/srv|/data 下的部署绝对路径
+﻿; GGD/LOCALPATH/DEV-DIRS（High）：/opt|/srv|/data 下的部署绝对路径
 [positive]
 root = "/opt/myapp/releases/"
 deploy /srv/www/html/

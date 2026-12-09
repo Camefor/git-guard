@@ -1,4 +1,4 @@
-﻿; GGD/LOCALPATH/WIN-USER（Low）：<盘符>:\Users\<用户名>\，Users 段大小写不敏感
+﻿; GGD/LOCALPATH/WIN-USER（High）：<盘符>:\Users\<用户名>\，Users 段大小写不敏感
 [positive]
 D:\Users\alice\projects\app
 C:/Users/bob/app.sln

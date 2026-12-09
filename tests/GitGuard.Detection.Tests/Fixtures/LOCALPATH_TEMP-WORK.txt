@@ -1,4 +1,4 @@
-﻿; GGD/LOCALPATH/TEMP-WORK（Low）：容器工作区 / 挂载点 / 云开发环境路径前缀
+﻿; GGD/LOCALPATH/TEMP-WORK（High）：容器工作区 / 挂载点 / 云开发环境路径前缀
 [positive]
 mount = /workspace/volumes/cache/
 docker: /mnt/c/data/

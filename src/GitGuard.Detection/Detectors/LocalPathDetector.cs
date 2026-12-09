@@ -6,7 +6,7 @@ namespace GitGuard.Detection.Detectors;
 
 /// <summary>
 /// LocalPath 检测器（模块设计 LocalPathUrl §3.1）：扫描本机绝对路径泄漏，承载 <c>GGD/LOCALPATH/*</c> 12 条规则。
-/// 类别特有语义：文档文件（<c>.gitignore</c> / <c>README.md</c> / <c>docs/**</c>）中严重度降一级，Low 规则不命中；
+/// 类别特有语义：规则默认 High（阻断）；文档文件（<c>.gitignore</c> / <c>README.md</c> / <c>docs/**</c>）中严重度降一级为 Medium（警告）；
 /// Markdown 围栏代码块内的路径视为示例内容，不产出 Finding。
 /// </summary>
 public sealed class LocalPathDetector : RegexRuleDetector
@@ -30,7 +30,7 @@ public sealed class LocalPathDetector : RegexRuleDetector
         : base(DETECTOR_NAME, RULE_CATEGORY, rules, findingFactory) =>
         _options = options ?? new LocalPathDetectorOptions();
 
-    /// <summary>文档文件中降一级；Low 无可降级（返回 <see langword="null"/>）即不命中（模块设计 LocalPathUrl §3.1）。</summary>
+    /// <summary>文档文件中降一级（High → Medium 仅警告）；无更低的严重度可降时返回 <see langword="null"/> 即不命中（模块设计 LocalPathUrl §3.1）。</summary>
     /// <param name="rule">当前规则。</param>
     /// <param name="change">文件变更。</param>
     /// <returns>最终严重度；不命中时为 <see langword="null"/>。</returns>

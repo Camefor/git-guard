@@ -29,14 +29,14 @@ GitGuard 解决的是「敏感信息被误提交、误推送」的问题。安�
 | --- | --- |
 | Secret | 云厂商 Access Key、API Token、私钥、数据库连接串、Webhook 等 |
 | Privacy | 手机号、身份证号、邮箱、银行卡、IBAN、护照号等 |
-| LocalPath | Windows 盘符 / 用户目录、Unix 主目录、UNC 共享、服务器路径等 |
+| LocalPath | Windows 盘符 / 用户目录、Unix 主目录、UNC 共享、服务器路径等；默认阻断，文档文件降级为警告 |
 | Url | 内网地址、带凭据的 URL、预签名 URL、Token 查询参数等 |
 
 ## 功能清单
 
 | 模块 | 能力 |
 | --- | --- |
-| 内置规则 | 60 条规则：Secret 21 / Privacy 14 / LocalPath 12 / Url 13；支持上下文关键字、文件 glob、熵值 / Luhn / 身份证 / IBAN 校验 |
+| 内置规则 | 60 条规则：Secret 21 / Privacy 14 / LocalPath 12 / Url 13；本地路径默认阻断（文档文件降级为警告）；支持上下文关键字、文件 glob、熵值 / Luhn / 身份证 / IBAN 校验 |
 | 自定义规则 | `.gitguard.yml` 中声明 `USR/` 前缀正则规则，支持严重度、上下文关键字、文件 glob 与启用开关 |
 | 外部引擎 | 可选接入 Gitleaks 8.x，命中映射为 `GLK/SECRET/*` 并与内置规则按指纹去重；缺失时告警降级 |
 | 扫描模式 | 暂存区扫描、推送范围扫描、HEAD 全量扫描、历史提交扫描与断点续扫 |

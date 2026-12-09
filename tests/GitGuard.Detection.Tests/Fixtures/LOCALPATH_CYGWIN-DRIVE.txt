@@ -1,4 +1,4 @@
-﻿; GGD/LOCALPATH/CYGWIN-DRIVE（Low）：Cygwin /cygdrive/<盘符>/<目录>/ 绝对路径；Users 交由 UNIX-HOME
+﻿; GGD/LOCALPATH/CYGWIN-DRIVE（High）：Cygwin /cygdrive/<盘符>/<目录>/ 绝对路径；Users 交由 UNIX-HOME
 [positive]
 cd /cygdrive/c/projects/gitguard
 /cygdrive/d/tools/bin/bash.exe

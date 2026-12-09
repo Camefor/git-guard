@@ -1,4 +1,4 @@
-﻿; GGD/LOCALPATH/WIN-INLINE（Low）：引号 / 等号 / 括号后的 Windows 盘符绝对路径；行首与 Users 交由 WIN-DRIVE / WIN-USER
+﻿; GGD/LOCALPATH/WIN-INLINE（High）：引号 / 等号 / 括号后的 Windows 盘符绝对路径；行首与 Users 交由 WIN-DRIVE / WIN-USER
 [positive]
 root = "D:\Projects\gitguard\"
 file: E:/work/repo/

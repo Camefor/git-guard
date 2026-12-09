@@ -1,4 +1,4 @@
-﻿; GGD/LOCALPATH/VAR-WWW（Low）：/var/www/<站点>/ Web 部署绝对路径
+﻿; GGD/LOCALPATH/VAR-WWW（High）：/var/www/<站点>/ Web 部署绝对路径
 [positive]
 DocumentRoot /var/www/gitguard/
 cd /var/www/html/

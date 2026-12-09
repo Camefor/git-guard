@@ -1,4 +1,4 @@
-﻿; GGD/LOCALPATH/ROOT-HOME（Low）：Linux root 用户主目录 /root/<目录>/ 绝对路径
+﻿; GGD/LOCALPATH/ROOT-HOME（High）：Linux root 用户主目录 /root/<目录>/ 绝对路径
 [positive]
 cd /root/projects/gitguard
 /root/deploy/release.sh --check

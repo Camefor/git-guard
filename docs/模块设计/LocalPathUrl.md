@@ -20,22 +20,23 @@
 
 | RuleId | 名称 | 严重度 | 判定要点 |
 | --- | --- | --- | --- |
-| `GGD/LOCALPATH/UNIX-HOME` | Unix 用户主目录绝对路径 | Low | `/home/[\w-]+/` 或 `/Users/[\w.-]+/` |
-| `GGD/LOCALPATH/WIN-USER` | Windows 用户目录绝对路径 | Low | `[A-Z]:\\Users\\[\w.-]+\\` |
-| `GGD/LOCALPATH/WIN-DRIVE` | Windows 驱动器盘符 | Low | 行首 `[A-Z]:\\` 后跟路径分隔 |
-| `GGD/LOCALPATH/TEMP-WORK` | 常见临时/工作区绝对路径 | Low | `/workspace/volumes/`、`/mnt/d/`、`~/workspace/` |
-| `GGD/LOCALPATH/UNC-SHARE` | Windows UNC 共享路径 | Medium | `\\<server>\<share>` 及任意深度子路径（共享名支持 `$` 管理共享） |
-| `GGD/LOCALPATH/DEV-DIRS` | POSIX 部署目录绝对路径 | Low | `/opt/<目录>/`、`/srv/<目录>/`、`/data/<目录>/` |
-| `GGD/LOCALPATH/HOME-TILDE` | 用户主目录 `~` 路径 | Low | `~/<目录>/<子目录>`（可出现在引号、空格或 `=` 之后） |
-| `GGD/LOCALPATH/MAC-VOLUME` | macOS 挂载卷绝对路径 | Low | `(?<![\w.-])/Volumes/<卷名>/` |
-| `GGD/LOCALPATH/ROOT-HOME` | root 用户主目录绝对路径 | Low | `(?<![\w.-])/root/<目录>/` |
-| `GGD/LOCALPATH/VAR-WWW` | Web 站点部署绝对路径 | Low | `(?<![\w.-])/var/www/<站点>/` |
-| `GGD/LOCALPATH/CYGWIN-DRIVE` | Cygwin 盘符绝对路径 | Low | `(?<![\w.-])/cygdrive/<盘符>/<目录>/`；`Users` 首段交由 UNIX-HOME |
-| `GGD/LOCALPATH/WIN-INLINE` | Windows 行内盘符绝对路径 | Low | 引号 / 空白 / `=` / `(` 后的 `<盘符>:\<目录>\`；行首与 `Users` 交由 WIN-DRIVE / WIN-USER |
+| `GGD/LOCALPATH/UNIX-HOME` | Unix 用户主目录绝对路径 | High | `/home/[\w-]+/` 或 `/Users/[\w.-]+/` |
+| `GGD/LOCALPATH/WIN-USER` | Windows 用户目录绝对路径 | High | `[A-Z]:\\Users\\[\w.-]+\\` |
+| `GGD/LOCALPATH/WIN-DRIVE` | Windows 驱动器盘符 | High | 行首 `[A-Z]:\\` 后跟路径分隔 |
+| `GGD/LOCALPATH/TEMP-WORK` | 常见临时/工作区绝对路径 | High | `/workspace/volumes/`、`/mnt/d/`、`~/workspace/` |
+| `GGD/LOCALPATH/UNC-SHARE` | Windows UNC 共享路径 | High | `\\<server>\<share>` 及任意深度子路径（共享名支持 `$` 管理共享） |
+| `GGD/LOCALPATH/DEV-DIRS` | POSIX 部署目录绝对路径 | High | `/opt/<目录>/`、`/srv/<目录>/`、`/data/<目录>/` |
+| `GGD/LOCALPATH/HOME-TILDE` | 用户主目录 `~` 路径 | High | `~/<目录>/<子目录>`（可出现在引号、空格或 `=` 之后） |
+| `GGD/LOCALPATH/MAC-VOLUME` | macOS 挂载卷绝对路径 | High | `(?<![\w.-])/Volumes/<卷名>/` |
+| `GGD/LOCALPATH/ROOT-HOME` | root 用户主目录绝对路径 | High | `(?<![\w.-])/root/<目录>/` |
+| `GGD/LOCALPATH/VAR-WWW` | Web 站点部署绝对路径 | High | `(?<![\w.-])/var/www/<站点>/` |
+| `GGD/LOCALPATH/CYGWIN-DRIVE` | Cygwin 盘符绝对路径 | High | `(?<![\w.-])/cygdrive/<盘符>/<目录>/`；`Users` 首段交由 UNIX-HOME |
+| `GGD/LOCALPATH/WIN-INLINE` | Windows 行内盘符绝对路径 | High | 引号 / 空白 / `=` / `(` 后的 `<盘符>:\<目录>\`；行首与 `Users` 交由 WIN-DRIVE / WIN-USER |
 
 **降级策略**：
 
-- 在 `.gitignore`、`README.md`、`docs/**` 中出现时自动降级一级（Low 规则无可降级即不命中）。
+- 本地路径默认按 High 处理，默认策略下阻断提交 / 推送（GGD-0064）。
+- 在 `.gitignore`、`README.md`、`docs/**` 中出现时自动降级一级（High → Medium，仅警告）。
 - Markdown 围栏代码块感知（GGD-0040）：`.md` / `.markdown` 中位于围栏内的变更行整行跳过 LocalPath 规则，不产出 Finding（不再降级）。围栏支持反引号（```` ``` ````）与波浪线（`~~~`）、最多 3 个前导空格；闭合围栏须同字符且长度 ≥ 开标记，仅允许尾随空白。反引号围栏的信息串不得含反引号。
 - 保守策略：差异为 unified-0，仅含变更行。围栏开标记与目标行之间出现行号缺口时无法确认块状态，重置为围栏外并正常检测（宁可多报，不可漏报）；未闭合围栏覆盖至当前连续差异段末尾。非 Markdown 文件不做围栏解析，Url 检测器也不受围栏影响。
 
@@ -85,7 +86,7 @@ flowchart LR
     Match -- 命中 --> Fence{LocalPath 且 Markdown 围栏内?}
     Fence -- 是 --> Drop[不产出 Finding]
     Fence -- 否 --> Path{文档 / 示例路径?}
-    Path -- 是 --> Step[严重度降一级\nLow 无可降即丢弃]
+    Path -- 是 --> Step[严重度降一级\nHigh → Medium 仅警告]
     Path -- 否 --> Host{URL 主机在白名单?}
     Step --> Host
     Host -- 是 --> Drop
@@ -114,7 +115,7 @@ flowchart LR
 ## 9. 测试要点
 
 - [x] Windows / Unix 路径分别覆盖。
-- [x] 文档文件（`.gitignore` / `README.md` / `docs/**`）中 Low 规则不命中。
+- [x] 文档文件（`.gitignore` / `README.md` / `docs/**`）中路径规则降一级（High → Medium，仅警告）；Markdown 围栏代码块内不产出 Finding。
 - [x] URL 带 Token 的脱敏输出不含原 Token。
 - [x] 每条规则 ≥3 正例 / ≥3 反例 / 边界命中与不命中各 ≥1（`BuiltinRuleFixtureTests`，12 条 LocalPath + 13 条 Url 规则全覆盖）。
 - [x] 公共 URL 主机白名单（GGD-0039）：精确 / 通配主机抑制、大小写与端口无关、仅关联最近的前置 URL；配置加载期规范化与非法项 FailClosed（`DetectorTests` / `GitGuardConfigLoaderTests` / `CliScanCommandTests`）。
@@ -138,3 +139,4 @@ flowchart LR
 | 0.1.4 | 2026-10-23 | GGD-0040：实现 Markdown 围栏代码块感知（§1 / §3.1 / §6 / §9）——`.md` / `.markdown` 中围栏内行跳过 LocalPath 规则；支持反引号 / 波浪线、≤3 空格缩进与闭合长度校验；unified-0 跨差异缺口保守回落为正常检测；仅作用于 LocalPath，Url 与白名单行为不变 |
 | 0.1.5 | 2026-10-24 | GGD-0050：LocalPath 扩充至 12 条（MAC-VOLUME / ROOT-HOME / VAR-WWW / CYGWIN-DRIVE / WIN-INLINE），§3.1 / §9 / §10 同步；Url 规则保持 8 条 |
 | 0.1.6 | 2026-10-25 | GGD-0051：Url 扩充至 13 条（GCP-SIGNED-URL / AZURE-SAS-URL / DB-URL-CREDENTIALS / OAUTH-REFRESH-TOKEN / FEISHU-WEBHOOK），§3.2 / §9 / §10 同步 |
+| 0.1.7 | 2026-12-09 | GGD-0064：LocalPath 12 条规则严重度统一提升为 High（原 11 条 Low + UNC-SHARE Medium），默认策略下阻断提交 / 推送；文档文件自动降级改为 High → Medium（仅警告），§3.1 / §6 / §9 同步 |

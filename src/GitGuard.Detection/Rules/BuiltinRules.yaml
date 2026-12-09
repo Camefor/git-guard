@@ -244,73 +244,73 @@ rules:
   # ===== LocalPath（模块设计 LocalPathUrl §3.1） =====
   - id: GGD/LOCALPATH/UNIX-HOME
     name: Unix 用户主目录绝对路径
-    severity: Low
+    severity: High
     pattern: '/(?:home|Users)/[\w.-]+/'
     enabled: true
 
   - id: GGD/LOCALPATH/WIN-USER
     name: Windows 用户目录绝对路径
-    severity: Low
+    severity: High
     pattern: '[A-Za-z]:[\\/](?i:Users)[\\/][\w.-]+[\\/]'
     enabled: true
 
   - id: GGD/LOCALPATH/WIN-DRIVE
     name: Windows 驱动器盘符
-    severity: Low
+    severity: High
     pattern: '^[A-Za-z]:[\\/](?!(?i:Users)[\\/])'
     enabled: true
 
   - id: GGD/LOCALPATH/TEMP-WORK
     name: 常见临时/工作区绝对路径
-    severity: Low
+    severity: High
     pattern: '(?:/workspace/volumes/|/mnt/[a-z]/|~/workspace/)'
     enabled: true
 
   - id: GGD/LOCALPATH/UNC-SHARE
     name: Windows UNC 共享路径
-    severity: Medium
+    severity: High
     pattern: '\\\\[\w.-]+\\[\w.$-]+(?:\\[\w .$-]+)*'
     enabled: true
 
   - id: GGD/LOCALPATH/DEV-DIRS
     name: POSIX 部署目录绝对路径
-    severity: Low
+    severity: High
     pattern: '(?<![\w.-])/(?:opt|srv|data)/[\w.-]+/'
     enabled: true
 
   - id: GGD/LOCALPATH/HOME-TILDE
     name: 用户主目录 ~ 路径
-    severity: Low
+    severity: High
     pattern: '(?:^|[\s"''=(])(~/[\w.-]+(?:/[\w.-]+)+)'
     enabled: true
 
   - id: GGD/LOCALPATH/MAC-VOLUME
     name: macOS 挂载卷绝对路径
-    severity: Low
+    severity: High
     pattern: '(?<![\w.-])/Volumes/[\w.-]+/'
     enabled: true
 
   - id: GGD/LOCALPATH/ROOT-HOME
     name: root 用户主目录绝对路径
-    severity: Low
+    severity: High
     pattern: '(?<![\w.-])/root/[\w.-]+/'
     enabled: true
 
   - id: GGD/LOCALPATH/VAR-WWW
     name: Web 站点部署绝对路径
-    severity: Low
+    severity: High
     pattern: '(?<![\w.-])/var/www/[\w.-]+/'
     enabled: true
 
   - id: GGD/LOCALPATH/CYGWIN-DRIVE
     name: Cygwin 盘符绝对路径
-    severity: Low
+    severity: High
     pattern: '(?<![\w.-])/cygdrive/[a-z]/(?!(?i:Users)/)[\w.-]+/'
     enabled: true
 
   - id: GGD/LOCALPATH/WIN-INLINE
     name: Windows 行内盘符绝对路径
-    severity: Low
+    severity: High
     pattern: '(?<=[\s"''=(])[A-Za-z]:[\\/](?!(?i:Users)[\\/])[\w.-]+[\\/]'
     enabled: true
 

@@ -1,4 +1,4 @@
-﻿; GGD/LOCALPATH/MAC-VOLUME（Low）：macOS /Volumes/<卷名>/ 挂载点绝对路径
+﻿; GGD/LOCALPATH/MAC-VOLUME（High）：macOS /Volumes/<卷名>/ 挂载点绝对路径
 [positive]
 cp -r /Volumes/ExternalSSD/gitguard/ ./backup
 open /Volumes/TimeMachine/backup.dmg

@@ -1,4 +1,4 @@
-﻿; GGD/LOCALPATH/HOME-TILDE（Low）：~/<目录>/<子目录> 形式的用户主目录路径
+﻿; GGD/LOCALPATH/HOME-TILDE（High）：~/<目录>/<子目录> 形式的用户主目录路径
 [positive]
 ~/projects/secret-app
 cd ~/dev/repo

@@ -84,7 +84,7 @@ public sealed class DetectorTests
     }
 
     [Fact]
-    public async Task TC_FR_021_L_01_WindowsUserPath_ShouldHitWithLowSeverity()
+    public async Task TC_FR_021_L_01_WindowsUserPath_ShouldHitWithHighSeverity()
     {
         IDetector detector = TestSupport.CreateDetector("LOCALPATH");
 
@@ -94,7 +94,7 @@ public sealed class DetectorTests
             "output = \"C:/Users/rushe/Desktop/report.html\"");
 
         Finding finding = SingleFinding(findings, "GGD/LOCALPATH/WIN-USER");
-        finding.Severity.Should().Be(Severity.Low);
+        finding.Severity.Should().Be(Severity.High, "本地路径默认阻断，阻止敏感目录结构进入仓库");
     }
 
     [Fact]
@@ -266,7 +266,7 @@ public sealed class DetectorTests
 
     // ===== LocalPath / Url 类别语义（模块设计 LocalPathUrl §3） =====
     [Fact]
-    public async Task LocalPathDetector_DocFileGlob_ShouldDropLowSeverityHits()
+    public async Task LocalPathDetector_DocFileGlob_ShouldDowngradeToMedium()
     {
         IDetector detector = TestSupport.CreateDetector("LOCALPATH");
 
@@ -275,7 +275,8 @@ public sealed class DetectorTests
             "docs/guide.md",
             "cd /home/alice/projects/app");
 
-        findings.Should().BeEmpty("文档文件中 Low 级路径信息无可降级空间，直接丢弃");
+        Finding finding = SingleFinding(findings, "GGD/LOCALPATH/UNIX-HOME");
+        finding.Severity.Should().Be(Severity.Medium, "文档文件中的本地路径降一级：High → Medium（仅警告）");
     }
 
     [Fact]
@@ -424,7 +425,7 @@ public sealed class DetectorTests
             "backup = \\\\fileserver\\share\\data",
             "~~~");
 
-        findings.Should().BeEmpty("围栏内的 UNC 路径（Medium）整条不产出 Finding，而非仅降级");
+        findings.Should().BeEmpty("围栏内的 UNC 路径（High）整条不产出 Finding，而非仅降级");
     }
 
     [Fact]

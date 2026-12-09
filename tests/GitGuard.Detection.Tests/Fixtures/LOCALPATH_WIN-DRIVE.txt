@@ -1,4 +1,4 @@
-﻿; GGD/LOCALPATH/WIN-DRIVE（Low）：行首盘符根路径；Users 用户目录经负向先行排除，交由 WIN-USER 规则
+﻿; GGD/LOCALPATH/WIN-DRIVE（High）：行首盘符根路径；Users 用户目录经负向先行排除，交由 WIN-USER 规则
 [positive]
 D:\projects\gitguard\src
 C:/work/repo/app.sln

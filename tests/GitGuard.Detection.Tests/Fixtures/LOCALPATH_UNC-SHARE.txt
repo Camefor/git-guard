@@ -1,4 +1,4 @@
-﻿; GGD/LOCALPATH/UNC-SHARE（Medium）：\\<主机>\<共享>[\\<子路径>...]
+﻿; GGD/LOCALPATH/UNC-SHARE（High）：\\<主机>\<共享>[\\<子路径>...]
 [positive]
 share = "\\fileserver\projects\app"
 copy \\nas01\team$\release\build.zip
