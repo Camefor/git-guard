@@ -54,6 +54,23 @@ public sealed class DetectorTests
     }
 
     [Fact]
+    public async Task CommentedOutDashScopeApiKey_ShouldStillHitWithCriticalSeverity()
+    {
+        IDetector detector = TestSupport.CreateDetector("SECRET");
+
+        // 注释行不是豁免：被注释掉的密钥仍会随提交进入仓库历史，必须拦截（GGD-0065）
+        // 密钥分片拼接，避免本仓库自扫描把测试夹具误判为真实凭据
+        const string apiKey = "sk-ws-A.BCDEFGH." + "IJKLMN.OPQRSTUVWXYZ0123456789abcdef";
+        List<Finding> findings = await TestSupport.DetectSingleLineAsync(
+            detector,
+            TestSupport.NEUTRAL_SCAN_PATH,
+            "# DASHSCOPE_API_KEY=\"" + apiKey + "\"");
+
+        Finding finding = SingleFinding(findings, "GGD/SECRET/OPENAI-KEY");
+        finding.Severity.Should().Be(Severity.Critical);
+    }
+
+    [Fact]
     public async Task TC_FR_021_P_01_CnMobileNumberInProfileContext_ShouldHitWithMediumSeverity()
     {
         IDetector detector = TestSupport.CreateDetector("PRIVACY");

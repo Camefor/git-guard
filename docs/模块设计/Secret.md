@@ -40,7 +40,7 @@
 | `GGD/SECRET/STRIPE-KEY` | Stripe 密钥 | Critical | `sk` / `rk` + `live` / `test` + ≥ 24 位字母数字（`\b(?:sk\|rk)_(?:live\|test)_[0-9A-Za-z]{24,}\b`） |
 | `GGD/SECRET/NPM-TOKEN` | npm Access Token | High | `npm_` + 36 位字母数字 |
 | `GGD/SECRET/GITLAB-TOKEN` | GitLab PAT | Critical | `glpat-` + ≥ 20 位字母数字 / `_` / `-` |
-| `GGD/SECRET/OPENAI-KEY` | OpenAI API Key | Critical | `sk-` / `sk-proj-` / `sk-svcacct-` + ≥ 20 位密钥字符 |
+| `GGD/SECRET/OPENAI-KEY` | OpenAI / 兼容平台 API Key（sk-） | Critical | `sk-` / `sk-proj-` / `sk-svcacct-` / `sk-ws-` 分段（允许点号）+ ≥ 20 位密钥字符 |
 | `GGD/SECRET/SENDGRID-KEY` | SendGrid API Key | High | `SG.` + 22 位 + `.` + 43 位字母数字 / `_` / `-` |
 | `GGD/SECRET/HUGGINGFACE-TOKEN` | Hugging Face Token | High | `hf_` + ≥ 34 位字母数字 |
 | `GGD/SECRET/AZURE-STORAGE-KEY` | Azure Storage Account Key | High | 86 位 Base64 + `==`，且同行含 `accountkey` / `azure` / `storage` / `存储账户` 上下文 |
@@ -130,3 +130,4 @@ flowchart LR
 | 0.1.5 | 2026-10-22 | GGD-0034：§6 明确自定义 `USR/SECRET/*` 规则视为高置信度，超长行不跳过（`SecretDetector` 按 `RuleSource.User` 保持求值） |
 | 0.1.6 | 2026-10-22 | GGD-0035：GitleaksAdapter 由扩展位转为已实现可选引擎——§1 / §2 / §3 / §4 去除 P2 表述并补充启动期降级与扫描期 FailClosed 语义；§7 明确 `gitleaks_path` 支持 `~`、PATH 查找与空白值 FailClosed；§9 勾选契约测试；§10 标注 v0.2 接入 |
 | 0.1.7 | 2026-10-24 | GGD-0048：§3 规则库扩充至 21 条（新增 DigitalOcean / HashiCorp Vault / Postman / Shopify / PyPI）；§6 长行高置信度规则集同步扩充；§9 样本覆盖更新为 21 条 |
+| 0.1.8 | 2026-12-11 | GGD-0065：`OPENAI-KEY` 扩展为 OpenAI / 兼容平台 `sk-` 密钥，允许 `sk-ws-` 分段中的点号（如百炼 `sk-ws-A.B.C...`）；补充**注释行密钥**正样本，确认注释不构成跳过豁免；§3 规则判定要点同步 |

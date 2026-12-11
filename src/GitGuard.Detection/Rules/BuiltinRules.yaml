@@ -88,9 +88,9 @@ rules:
     enabled: true
 
   - id: GGD/SECRET/OPENAI-KEY
-    name: OpenAI API Key
+    name: OpenAI / 兼容平台 API Key（sk-）
     severity: Critical
-    pattern: '\bsk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{20,}\b'
+    pattern: '\bsk-(?:proj-|svcacct-)?[A-Za-z0-9_-][A-Za-z0-9_.-]{19,}\b'
     enabled: true
 
   - id: GGD/SECRET/SENDGRID-KEY
